@@ -47,7 +47,14 @@ A four-key rhythm game whose view changes through twelve forms within one song.
   - 믹서: 체력 게이지. 비면 거기서 끝납니다
   - 라이브: 체력 게이지. 놓치면 믹서의 두 배로 줄고 천천히 찹니다
 - 변형: 거울, 무작위, 히든, 서든, 지뢰. 곡 빠르기 0.75배에서 1.5배 (1배보다 느리면 최고 점수에 남지 않습니다)
-- 기록 화면에 레벨, 누적 기록, 업적 16개, 곡별 최고 점수가 남습니다. 모두 이 기기에만 저장됩니다
+- 기록 화면에 레벨과 칭호, 누적 기록, 도전과제 86개, 곡별 최고 점수가 남습니다. 모두 이 기기에만 저장됩니다
+- 상점: 플레이, 도전과제, 레벨로 모은 포인트로 노트 팩(음 모양)과 테마 팩(색)을 삽니다. 점수와 판정에는 영향이 없고 돈은 쓰지 않습니다
+- 타격음 18가지를 플레이 옵션(`O`)의 '소리와 모양' 에서 고릅니다
+
+## 곡
+제목 아래에 출처가 나옵니다: (Official) 기본 곡, (Pixabay) Pixabay 에서 받아 넣은 곡, (UserEditChart) 직접 넣었거나 악보를 고친 곡.
+- 'Pixabay 추천 50곡' 에서 곡을 누르면 브라우저에서 그 곡의 페이지가 열립니다. 받은 파일을 넣으면 악보가 만들어집니다 (여러 개 한꺼번에 가능)
+- 게임이 곡을 대신 받거나 담고 있지는 않습니다. Pixabay 약관이 자동 · 대량 내려받기와 음원만 따로 배포하는 것을 금지하기 때문입니다. 추천 목록은 2026-12-22 에 검색으로 모은 것이라 페이지가 바뀌었을 수 있습니다
 
 ## 플레이 기믹
 레인 제거, 레인 이동, 화면 기울기, 변속, 암전, 글자. 보이는 방법만 바뀌고 판정 시각은 그대로입니다. 브라우저에서도 됩니다. 곡에 정해진 대로 쓰거나, 모든 곡에 쓰거나, 하나씩 끌 수 있습니다.
@@ -75,7 +82,7 @@ A four-key rhythm game whose view changes through twelve forms within one song.
 메뉴의 에디터에서 '코스 편집', 또는 코스 화면에서 '편집' 과 '코스 만들기'. 곡은 1개에서 10개까지 넣고 순서, 곡마다 난이도, 모드, 기믹, 변형, 빠르기를 정합니다. 내 음악도 넣을 수 있습니다. 기본 코스도 바꿀 수 있고 '원래대로' 로 되돌립니다. 구성을 바꾸면 그 코스의 기록은 새로 시작합니다.
 
 ## 구조
-- `web/` 게임 본체 (의존성 없는 HTML · JS). `songs.js` 곡, `synth.js` 신스, `chart.js` 채보, `judge.js` 판정, `scenes.js` 장면, `stage.js` 그리기, `stunts.js` 창 기믹 신호, `gimmicks.js` 플레이 기믹, `mods.js` 변형 · 게이지 · 코스 · 도전, `courses.js` 코스 편집, `records.js` 기록 · 업적, `title.js` 타이틀 화면, `editor.js` 에디터, `project.js` 사용자 곡 저장, `analyze.js` 음악 분석, `app.js` 화면
+- `web/` 게임 본체 (의존성 없는 HTML · JS). `songs.js` 곡, `synth.js` 신스, `chart.js` 채보, `judge.js` 판정, `scenes.js` 장면, `stage.js` 그리기, `stunts.js` 창 기믹 신호, `gimmicks.js` 플레이 기믹, `mods.js` 변형 · 게이지 · 코스 · 도전, `courses.js` 코스 편집, `records.js` 기록 · 레벨 · 도전과제, `shop.js` 상점과 팩, `pixabay.js` 추천 곡, `tags.js` 곡 정보, `title.js` 타이틀 화면, `editor.js` 에디터, `project.js` 사용자 곡 저장, `analyze.js` 음악 분석, `app.js` 화면
 - `src/` Windows 앱 (.NET Framework 4.8 + WebView2). `Stunts.cs` 창과 알림, `Desktop.cs` 아이콘 · 배경 · 메모장
 - 기본 곡은 모두 직접 쓴 것이고 실행할 때 코드가 연주합니다. 음원 파일이 없습니다
 - 빌드 `dotnet build -c Release`, 검사 `sh tests/all.sh`, 창 기믹 화면 검사 `tests/screen.ps1`

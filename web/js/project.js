@@ -56,7 +56,7 @@ export function sanitize(o) {
   if (!o || typeof o !== 'object' || !Array.isArray(o.charts)) throw new Error('format');
   const list = (a, n) => Array.isArray(a) ? a.slice(0, n) : [], dur = num(o.dur, 1, 3600, 60);
   const p = { v: 1, id: newId(), title: String(o.title || '').slice(0, 120) || '?', bpm: num(o.bpm, 20, 400, 120), phase: num(o.phase, -10, 60, 0), dur };
-  if (SONGS.some(s => s.id === o.base)) p.base = o.base; if (o.free === true) p.free = true; const lo = Math.min(0, -p.phase * p.bpm / 60);   // 곡 시작 (첫 박 앞의 음도 있을 수 있다)
+  if (SONGS.some(s => s.id === o.base)) p.base = o.base; if (o.free === true) p.free = true; if (o.src === 'pixabay') { p.src = 'pixabay'; p.pix = String(o.pix || '').replace(/\D/g, '').slice(0, 9); } if (o.edited) p.edited = true; const lo = Math.min(0, -p.phase * p.bpm / 60);   // 곡 시작 (첫 박 앞의 음도 있을 수 있다)
   p.charts = [0, 1, 2, 3].map(l => tidy(list(o.charts[l], 20000).map(n => ({ b: num(n?.b, lo, 99999, 0), lane: Math.round(num(n?.lane, 0, 3, 0)), len: num(n?.len, 0, 256, 0) }))));
   p.fx = list(o.fx, 2000).filter(f => FX.includes(f?.type)).map(f => ({ type: f.type, b: num(f.b, lo, 99999, 0), len: num(f.len, .25, 9999, 4), ...(f.type === 'cut' && { lane: Math.round(num(f.lane, 0, 3, 0)) }), ...(f.type === 'text' && textOf(f)), ...(f.type === 'memo' && memoOf(f).text && memoOf(f)) }));
   p.scenes = list(o.scenes, 2000).filter(s => Object.hasOwn(SCENES, s?.scene)).map(s => ({ b: num(s.b, 0, 99999, 0), scene: s.scene })).sort((a, b) => a.b - b.b); if (!p.scenes.length) p.scenes = [{ b: 0, scene: 'fall' }]; p.scenes[0].b = 0;

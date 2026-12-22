@@ -1,13 +1,17 @@
 // 캔버스 그리기. 게임 화면과 첫 화면의 미리보기가 같은 코드를 쓴다.
-import { View, blendAt } from './scenes.js'; import { shown, power, warp, seat, textAt } from './gimmicks.js';
+import { View, blendAt } from './scenes.js'; import { SKINS, packTheme } from './shop.js'; import { shown, power, warp, seat, textAt } from './gimmicks.js';
 export const THEMES = {
   dark:  { bg: '#0f1013', fg: '#f2f3f5', dim: '#8b9099', rail: '#2a2d34', lanes: ['#ff6b81', '#ffb833', '#2fd0b0', '#6d9bff'], ink: '#0f1013', now: '#f2f3f5', near: '#8b9099' },
   light: { bg: '#f7f8fa', fg: '#17181b', dim: '#666b75', rail: '#d9dce2', lanes: ['#e0344f', '#c67a00', '#00907a', '#2f66e0'], ink: '#ffffff', now: '#17181b', near: '#666b75' },
 };
+const BASE = structuredClone(THEMES); let skin = null;
+/** 상점의 팩: 음 모양과 색 */
+export const setSkin = k => { skin = SKINS[k]?.draw || null; };
+export function setPack(k) { let css; for (const m of ['dark', 'light']) { const p = packTheme(k, m, BASE[m]); Object.assign(THEMES[m], p.theme); (css ||= {})[m] = p.css; } return css; }
 const mix = (a, b, k) => { const p = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)), x = p(a), y = p(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * k))})`; };
 
 export function shape(g, lane, x, y, r) {   // 레인마다 모양도 달라 색을 구분하기 어려워도 읽힌다
-  g.beginPath();
+  g.beginPath(); if (skin) return skin(g, lane, x, y, r);
   if (lane === 0) { const q = r * 1.16; g.moveTo(x, y - q); g.lineTo(x + q, y); g.lineTo(x, y + q); g.lineTo(x - q, y); g.closePath(); }
   else if (lane === 1) g.arc(x, y, r, 0, 7);
   else if (lane === 2) { const q = r * .88; g.roundRect(x - q, y - q, q * 2, q * 2, q * .3); }

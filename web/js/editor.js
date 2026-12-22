@@ -79,7 +79,7 @@ export class Editor {
   commit(sel) {
     const keep = sel || [...this.sel]; for (let l = 0; l < 4; l++) this.p.charts[l] = tidy(this.p.charts[l]); this.p.fx.sort((a, b) => a.b - b.b); this.p.scenes.sort((a, b) => a.b - b.b);
     this.sel = new Set(keep.filter(x => this.notes.includes(x) || this.p.fx.includes(x))); const s = JSON.stringify(this.state()); if (s === this.snapshot) return;
-    this.undoS.push(this.snapshot); if (this.undoS.length > 200) this.undoS.shift(); this.redoS = []; this.snapshot = s; this.changed();
+    this.undoS.push(this.snapshot); if (this.undoS.length > 200) this.undoS.shift(); this.redoS = []; this.snapshot = s; if (!this.p.edited) { this.p.edited = true; } this.app.touched?.(); this.changed();
   }
   changed() { this.song.title = this.p.title; this.song.bpm = this.p.bpm; this.rebuild(); this.sync(); this.dirty = true; clearTimeout(this.sv); this.sv = setTimeout(() => this.flush(), 700); }
   async flush() { clearTimeout(this.sv); if (!this.dirty) return; this.dirty = false; const { t } = this.app; try { await store.save(this.p); if (this.alive) this.say(t('저장됨', 'Saved')); } catch (e) { this.dirty = true; if (this.alive) this.say(t('저장하지 못했습니다', 'Could not save') + ': ' + (e?.message || '')); } }
