@@ -1,5 +1,13 @@
 # RhythmNow 변경 내역
 
+## 1.0.1 (2026-12-22) — 곡 제목 · Song titles
+- **넣은 음악의 제목을 '원곡명 - 제작자' 로**: 음악 파일에 적힌 정보(MP3, FLAC, OGG, M4A)를 읽습니다. 정보가 없으면 파일 이름을 씁니다. 이미 넣은 곡도 이름을 직접 바꾸지 않았으면 고쳐집니다
+- 기본 곡은 이 게임을 위해 새로 쓴 곡이라 제작자를 RhythmNow 로 적습니다
+
+---
+- **Your music is now titled "Song - Artist"**, read from the file's tags (MP3, FLAC, OGG, M4A), or the file name when there are none. Songs you already added are updated unless you renamed them
+- The built-in songs were written for this game, so their maker reads RhythmNow
+
 ## 1.0.0 (2026-12-22) — 첫 공개 · First release
 - **한 곡 안에서 화면이 바뀌는 4키 리듬게임**: 장면 12개(낙하, 도로, 링, 북, 스캔, 과녁, 길, 왕복, 패널, 기운 선, 부채, 메아리)가 이어지고, 누르는 법은 그대로입니다
 - **곡 10개, 난이도 4단계**: 모두 직접 쓴 곡이고 실행할 때 연주합니다

@@ -9,7 +9,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <PlatformTarget>x64</PlatformTarget>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Product>RhythmNow</Product>
     <AssemblyTitle>RhythmNow</AssemblyTitle>
     <Description>A rhythm game whose view changes within a song</Description>
