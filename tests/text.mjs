@@ -1,0 +1,8 @@
+// 글자 기믹
+import assert from 'node:assert'; import { textAt, gimPlan, applyGims, textOf } from '../web/js/gimmicks.js'; import { sanitize, chartProject, fromSong } from '../web/js/project.js'; import { SONGS } from '../web/js/songs.js'; import { chartSong } from '../web/js/chart.js';
+const c = { spb: .5, gims: [{ type: 'text', t: 2, end: 6, text: '하나\n\n둘', style: 'pop' }] }; assert.equal(textAt(c, 1.9), null); assert.equal(textAt(c, 2.5).line, '하나'); assert.equal(textAt(c, 4.5).line, '둘'); assert.equal(textAt(c, 6), null); assert.ok(textAt(c, 3).a === 1 && textAt(c, 2.01).a < .2);
+assert.equal(textAt({ spb: .5, gims: [{ type: 'text', t: 0, end: 9, text: ' ' }] }, 1), null); assert.deepEqual(textOf({ text: 5, style: '__proto__' }), { text: '', style: 'pop' }); assert.equal(textOf({ text: 'a'.repeat(999) }).text.length, 300);
+const p = sanitize({ bpm: 120, dur: 60, charts: [], fx: [{ type: 'text', b: 4, len: 8, text: '<b>안녕', style: 'wave' }, { type: 'cut', b: 1, len: 2, lane: 2, text: 'x' }] }), f = p.fx.find(x => x.type === 'text'); assert.equal(f.text, '<b>안녕'); assert.equal(p.fx.find(x => x.type === 'cut').text, undefined);
+const q = chartProject(p, 0), g = applyGims(q, gimPlan(q, 'song')); assert.equal(textAt(g, 3).line, '<b>안녕'); assert.equal(textAt(applyGims(q, gimPlan(q, 'song', { text: true })), 3), null);
+for (const id of ['junction', 'lasttrain', 'outside']) { const s = SONGS.find(s => s.id === id), a = gimPlan(chartSong(s, 1), 'song').filter(x => x.type === 'text'), b = fromSong(s, 'x').fx.filter(x => x.type === 'text'); assert.ok(a.length && b.length === a.length && b.every((x, i) => x.text === a[i].text), id); }
+console.log('text OK');
