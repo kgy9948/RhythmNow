@@ -38,11 +38,13 @@ export function addMines(chart, gone = () => []) {
 export const COURSES = [
   { id: 'dawnrun', ko: '첫차', en: 'First train', songs: ['first', 'dawn', 'lasttrain'], gauge: 'mixer' }, { id: 'city', ko: '도시 한 바퀴', en: 'Round the city', songs: ['neon', 'plane', 'windows'], gauge: 'mixer' },
   { id: 'twist', ko: '흔들리는 판', en: 'Shaky ground', songs: ['outside', 'hourglass', 'junction'], gauge: 'mixer', gim: 'all' }, { id: 'last', ko: '마지막 분기', en: 'Last junction', songs: ['windows', 'junction', 'overheat'], gauge: 'live' },
+  { id: 'evening', ko: '저녁 산책', en: 'Evening stroll', songs: ['tea', 'harbor', 'lasttrain', 'dawn'], gauge: 'mixer' }, { id: 'tricks', ko: '속임수 행진', en: 'Parade of tricks', songs: ['toybox', 'mirror', 'gravity', 'carnival'], gauge: 'volume' },
+  { id: 'riot', ko: '창문 대소동', en: 'Window riot', songs: ['outside', 'desktop', 'blackout'], gauge: 'mixer' }, { id: 'all', ko: '전부 한꺼번에', en: 'All at once', songs: ['monsoon', 'carnival', 'blackout', 'finale'], gauge: 'live' },
 ];
 export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 /** 날짜로 정해지는 도전: 누구나 같은 날 같은 과제 */
 export function daily(key) { const r = rng(hash('RN' + key)), [song] = pickN(SONGS, 1, r), mods = {}; for (const k of pickN(['mirror', 'hidden', 'sudden', 'mines'], 2, r)) mods[k] = true; return { id: 'daily', key, songs: [song.id], mods, rate: r() < .3 ? 1.25 : 1, gauge: 'mixer', gim: 'all' }; }
-/** 연습: '처음, 지금' 의 박자 위에 단계별 악보를 얹는다. */
+/** 연습: 'Here and Now' 의 박자 위에 단계별 악보를 얹는다. */
 export function practice(t) {
   const L = layout(SONGS[0]), spb = L.spb, bar = spb * 4, notes = [], sections = [], add = (b, lane, len = 0) => notes.push({ t: b * spb, lane, end: len ? (b + len) * spb : 0, dur: 0, sec: sections.length - 1 });
   const step = (from, bars, scene, text, f) => { sections.push({ scene, t: from ? from * bar : 0, end: (from + bars) * bar, echo: false, text, bars }); f(from * 4); };

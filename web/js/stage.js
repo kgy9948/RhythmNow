@@ -115,7 +115,7 @@ export class Stage {
   }
   /** 글자 기믹: 음보다 뒤, 음보다 옅게. 화면 폭에 맞춰 크기를 줄인다. */
   words(x, o, pulse, hy) {
-    const { g, v, th } = this, C = Array.from(x.line), F = z => `900 ${z}px "Segoe UI Black","Malgun Gothic",system-ui,sans-serif`; let z = Math.min(v.H * .2, v.lw * 1.5); g.font = F(z); const w0 = g.measureText(x.line).width; if (w0 > v.W * .88 && x.style !== 'slide') { z *= v.W * .88 / w0; g.font = F(z); }
+    const { g, v, th } = this, C = Array.from(x.line), F = z => `900 ${z}px "Segoe UI Black","Malgun Gothic",system-ui,sans-serif`; let z = Math.min(v.H * .2, v.lw * 1.5); g.font = F(z); const w0 = g.measureText(x.line).width; if (w0 > v.W * .64 && x.style !== 'slide') { z *= v.W * .64 / w0; g.font = F(z); }
     const W = g.measureText(x.line).width, y = Math.max(z * .75, Math.min(v.H - z * .75, hy)), calm = o.calm; g.save(); g.fillStyle = th.fg; g.textBaseline = 'middle'; g.textAlign = 'left'; g.globalAlpha = .38 * x.a;
     if (x.style === 'slide' && !calm) g.fillText(x.line, v.W - (v.W + W) * x.k, y);
     else if (x.style === 'type' && !calm) { const n = Math.min(C.length, Math.ceil(x.k / .6 * C.length + .001)), s = C.slice(0, n).join(''); g.fillText(s, v.cx - W / 2, y); if (x.k < .6 || Math.floor(o.t / this.chart.spb * 2) % 2) g.fillRect(v.cx - W / 2 + g.measureText(s).width + z * .06, y - z * .42, z * .07, z * .84); }

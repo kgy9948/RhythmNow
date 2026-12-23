@@ -51,7 +51,7 @@ function track(song) {
   }
   return tracks.get(song.id).then(r => r.b || (r.b = { back: player.buffer(r.back, r.sr), lead: player.buffer(r.lead, r.sr) }));
 }
-const all = () => [...SONGS, ...imports], byId = id => all().find(s => s.id === id), cur = () => byId(S.song) || SONGS[0], title = s => S.lang === 'ko' ? s.title : s.en || s.title, named = s => s.user ? s.title : `${title(s)} - RhythmNow`;
+const all = () => [...SONGS, ...imports], byId = id => all().find(s => s.id === id), cur = () => byId(S.song) || SONGS[0], title = s => s.en || s.title, named = s => s.user ? s.title : `${title(s)} - RhythmNow`;
 /** 곡 출처: 기본 곡 · Pixabay 에서 받은 곡 · 직접 만들거나 고친 악보 */
 const srcOf = s => !s.user ? ['Official'] : s.proj.src === 'pixabay' ? s.proj.edited ? ['Pixabay', 'UserEditChart'] : ['Pixabay'] : ['UserEditChart'], srcTag = s => srcOf(s).map(x => `<span class="src ${x}">(${x})</span>`).join(' ');
 let filt = 'all'; const bkey = (s, l = S.level) => `${s.id}/${l}${S.scene === 'mix' ? '' : '/' + S.scene}${S.win === 'normal' ? '' : '/' + S.win}`;

@@ -1,5 +1,6 @@
 // 곡 데이터. 한 마디 = 16글자. 1-7 = 음계음, a-g = 한 옥타브 위, x y z = 아래 5 6 7, '-' = 이어짐, '.' = 쉼
 // hits (북 구간): k = 안쪽, s = 바깥쪽, K / S = 양손
+import { MORE } from './songs2.js';
 const MAJ = [0, 2, 4, 5, 7, 9, 11], MIN = [0, 2, 3, 5, 7, 8, 10];
 
 export const DRUMS = {
@@ -13,12 +14,16 @@ export const DRUMS = {
   dnb: { k: 'x.........x.....', s: '....x.......x...', h: 'x.x.x.x.x.x.x.x.' },
   amen: { k: 'x.x.......xx....', s: '....x..x.x..x..x', h: 'x.x.x.x.x.x.x.x.' },
   trap: { k: 'x.....x...x.....', s: '........x.......', h: 'x.x.x.xxx.x.xxxx' },
+  disco: { k: 'x...x...x...x...', c: '....x.......x...', h: 'x.x.x.x.x.x.x.x.' },
+  breaks: { k: 'x..x......x..x..', s: '....x..x....x...', h: 'x.x.x.x.x.x.x.xx' },
+  jungle: { k: 'x.x.......x..x..', s: '....x..x.x..x.x.', h: 'xxx.xxx.xxx.xxx.' },
+  gallop: { k: 'x...x...x...x...', s: '....x.......x...', h: 'x..xx..xx..xx..x' },
   build: { k: 'x...x...x...x...', s: 'x...x...x.x.xxxx' },
 };
 
 export const SONGS = [
   {
-    id: 'first', title: '처음, 지금', en: 'First, Now', genre: '팝 하우스', genreEn: 'Pop house', stars: [1, 3, 5, 7],
+    id: 'first', title: 'Here and Now', en: 'Here and Now', genre: '팝 하우스', genreEn: 'Pop house', stars: [1, 3, 5, 7],
     bpm: 110, root: 60, scale: MAJ, lead: 'pluck', bass: 'round', swing: 0,
     sections: [
       { scene: 'fall', bars: 2, drums: 'count', chords: [1, 5], pad: .7, bassp: '................' },
@@ -38,7 +43,7 @@ export const SONGS = [
     ],
   },
   {
-    id: 'windows', title: '여덟 개의 창', en: 'Eight Windows', genre: '트랜스', genreEn: 'Trance', stars: [3, 5, 8, 11],
+    id: 'windows', title: 'Eight Windows', en: 'Eight Windows', genre: '트랜스', genreEn: 'Trance', stars: [3, 5, 8, 11],
     bpm: 128, root: 57, scale: MIN, lead: 'saw', bass: 'pulse', swing: 0,
     sections: [
       { scene: 'fall', bars: 2, drums: 'count', chords: [1, 6], pad: 1, bassp: '................' },
@@ -70,7 +75,7 @@ export const SONGS = [
     ],
   },
   {
-    id: 'lasttrain', title: '막차 창가', en: 'Last Train Window', genre: '로파이', genreEn: 'Lo-fi', stars: [2, 4, 6, 8],
+    id: 'lasttrain', title: 'Last Train', en: 'Last Train', genre: '로파이', genreEn: 'Lo-fi', stars: [2, 4, 6, 8],
     bpm: 88, root: 58, scale: MAJ, lead: 'ep', bass: 'round', swing: .22, seventh: true,
     sections: [
       { scene: 'path', bars: 2, drums: 'count', chords: [2, 5], pad: 1, bassp: 'x...............' },
@@ -90,7 +95,7 @@ export const SONGS = [
     ],
   },
   {
-    id: 'overheat', title: '과열', en: 'Overheat', genre: '드럼 앤 베이스', genreEn: 'Drum & bass', stars: [5, 7, 10, 13],
+    id: 'overheat', title: 'Overheat', en: 'Overheat', genre: '드럼 앤 베이스', genreEn: 'Drum & bass', stars: [5, 7, 10, 13],
     bpm: 172, root: 52, scale: MIN, lead: 'square', bass: 'growl', swing: 0,
     sections: [
       { scene: 'highway', bars: 4, drums: 'count', chords: [1, 1, 6, 7], pad: 1, bassp: '................' },
@@ -116,7 +121,7 @@ export const SONGS = [
     ],
   },
   {
-    id: 'outside', title: '창밖으로', en: 'Out of the Window', genre: '창 기믹 · 일렉트로', genreEn: 'Window stunts, electro', stars: [2, 5, 8, 11],
+    id: 'outside', title: 'Outside the Frame', en: 'Outside the Frame', genre: '창 기믹 · 일렉트로', genreEn: 'Window stunts, electro', stars: [2, 5, 8, 11],
     bpm: 124, root: 53, scale: MIN, lead: 'square', bass: 'pulse', swing: 0, stunt: true,
     sections: [
       { scene: 'fall', bars: 2, drums: 'count', chords: [1, 7], pad: 1, bassp: '................' },
@@ -148,7 +153,7 @@ export const SONGS = [
     ],
   },
   {
-    id: 'neon', title: '젖은 네온', en: 'Wet Neon', genre: '신스웨이브', genreEn: 'Synthwave', stars: [2, 4, 6, 9],
+    id: 'neon', title: 'Neon Rain', en: 'Neon Rain', genre: '신스웨이브', genreEn: 'Synthwave', stars: [2, 4, 6, 9],
     bpm: 100, root: 52, scale: MIN, lead: 'saw', bass: 'pulse', swing: 0,
     sections: [
       { scene: 'highway', bars: 2, drums: 'count', chords: [1, 6], pad: 1, bassp: 'x.x.x.x.x.x.x.x.' },
@@ -168,7 +173,7 @@ export const SONGS = [
     ],
   },
   {
-    id: 'plane', title: '종이비행기', en: 'Paper Plane', genre: '칩튠', genreEn: 'Chiptune', stars: [2, 5, 7, 10],
+    id: 'plane', title: 'Paper Plane', en: 'Paper Plane', genre: '칩튠', genreEn: 'Chiptune', stars: [2, 5, 7, 10],
     bpm: 136, root: 55, scale: MAJ, lead: 'square', bass: 'growl', swing: 0,
     sections: [
       { scene: 'path', bars: 2, drums: 'count', chords: [1, 5], pad: .5, bassp: 'x...x...x...x...' },
@@ -191,7 +196,7 @@ export const SONGS = [
     ],
   },
   {
-    id: 'dawn', title: '동트기 전', en: 'Before Dawn', genre: '발라드', genreEn: 'Ballad', stars: [1, 3, 5, 7],
+    id: 'dawn', title: 'Before Dawn', en: 'Before Dawn', genre: '발라드', genreEn: 'Ballad', stars: [1, 3, 5, 7],
     bpm: 76, root: 57, scale: MAJ, lead: 'bell', bass: 'round', swing: 0, seventh: true,
     sections: [
       { scene: 'target', bars: 2, drums: 'none', chords: [1, 4], pad: 1.2, bassp: 'x...............' },
@@ -211,7 +216,7 @@ export const SONGS = [
     ],
   },
   {
-    id: 'hourglass', title: '모래시계', en: 'Hourglass', genre: '퓨처 베이스', genreEn: 'Future bass', stars: [3, 5, 8, 11],
+    id: 'hourglass', title: 'Hourglass', en: 'Hourglass', genre: '퓨처 베이스', genreEn: 'Future bass', stars: [3, 5, 8, 11],
     bpm: 145, root: 50, scale: MIN, lead: 'pluck', bass: 'growl', swing: 0, seventh: true,
     sections: [
       { scene: 'scan', bars: 2, drums: 'count', chords: [6, 7], pad: 1, bassp: '................' },
@@ -234,7 +239,7 @@ export const SONGS = [
     ],
   },
   {
-    id: 'junction', title: '분기점', en: 'Junction', genre: '하드 댄스', genreEn: 'Hard dance', stars: [4, 6, 9, 12],
+    id: 'junction', title: 'Junction', en: 'Junction', genre: '하드 댄스', genreEn: 'Hard dance', stars: [4, 6, 9, 12],
     bpm: 156, root: 54, scale: MIN, lead: 'saw', bass: 'pulse', swing: 0,
     sections: [
       { scene: 'fall', bars: 2, drums: 'count', chords: [1, 7], pad: 1, bassp: '................' },
@@ -270,6 +275,7 @@ const STAGE = {
 for (const s of SONGS) for (const [i, scene, ...gim] of STAGE[s.id] || []) { if (scene) s.sections[i].scene = scene; if (gim.length) s.sections[i].gim = gim; }
 // 글자 기믹: [구간, 움직임, 글]. 줄마다 차례로 나온다
 const SAY = { junction: [[2, 'pop', '왼쪽?\n오른쪽?\n둘 다'], [6, 'wave', '다시 만나는 곳']], lasttrain: [[1, 'slide', '이번 역은\n조금 늦은 밤\n다음 역은\n내일']], outside: [[3, 'type', '창문을 열면\n바람이 들어와']] };
+SONGS.push(...MORE);
 for (const s of SONGS) for (const [i, style, text] of SAY[s.id] || []) { const x = s.sections[i]; if (x) { x.gim = [...(x.gim || []), 'text']; x.say = { style, text }; } }
 
 const DEG = {}; '1234567'.split('').forEach((c, i) => DEG[c] = i); 'abcdefg'.split('').forEach((c, i) => DEG[c] = i + 7);
@@ -282,7 +288,7 @@ export function layout(song) {
   const out = { spb, sections: [], lead: [], hits: [], chords: [], bass: [], drums: [] };
   let bar = 0;
   for (const s of song.sections) {
-    const sec = { scene: s.scene, t: at(bar, 0), end: at(bar + s.bars, 0), bar, bars: s.bars, echo: s.scene === 'echo', stunt: s.stunt, gim: s.gim, say: s.say };
+    const sec = { scene: s.scene, t: at(bar, 0), end: at(bar + s.bars, 0), bar, bars: s.bars, echo: s.scene === 'echo', stunt: s.stunt, gim: s.gim, say: s.say, memo: s.memo };
     out.sections.push(sec);
     const D = DRUMS[s.drums || 'none'];
     for (let b = 0; b < s.bars; b++) {

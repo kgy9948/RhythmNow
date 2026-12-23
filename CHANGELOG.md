@@ -1,5 +1,17 @@
 # RhythmNow 변경 내역
 
+## 1.2.0 (2026-12-23) — 새 곡 10곡 · Ten new songs
+- **기본 곡이 20곡으로**: Tea at Four, Harbor Lights, Monsoon, Toy Box, Mirror Maze, Zero Gravity, Blackout City, Desktop Riot, Glitch Carnival, Everything at Once
+- **기믹이 중심인 곡**: 레인 이동 · 레인 제거 · 기울기 · 변속 · 암전 · 글자를 겹쳐 쓰고, Desktop Riot · Blackout City · Glitch Carnival · Everything at Once 에서는 창 기믹도 함께 움직입니다. 부담스러우면 옵션에서 끌 수 있습니다
+- **새 코스 4개**: 저녁 산책, 속임수 행진, 창문 대소동, 전부 한꺼번에
+- **곡명을 모두 영어로** 바꿨습니다. 기록은 그대로 이어집니다
+
+---
+- **Twenty built-in songs**: ten new ones, from the quiet Tea at Four to Everything at Once
+- **Songs built around gimmicks**, stacking lane shift, lane removal, tilt, speed waves, blackout and text. Four of them also set the windows moving. You can turn any of it off in the options
+- **Four new courses**: Evening stroll, Parade of tricks, Window riot and All at once
+- **Song names are now in English** everywhere. Your records carry over
+
 ## 1.1.0 (2026-12-22) — 상점 · 레벨 · Pixabay 곡 · Shop, levels and Pixabay songs
 - **상점과 포인트**: 곡을 끝까지 치고, 도전과제를 이루고, 레벨을 올리면 포인트가 쌓입니다. 노트 팩 9개와 테마 팩 9개를 살 수 있습니다. 점수와 판정에는 영향이 없고, 돈으로 살 수 있는 것은 없습니다
 - **레벨**: 칭호 12개, 레벨이 오를 때마다 포인트, 레벨 5부터 정해진 레벨마다 팩 하나

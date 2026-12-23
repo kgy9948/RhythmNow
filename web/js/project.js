@@ -21,7 +21,7 @@ export function auto(p, lv) {
 }
 export function fromSong(s, title) {
   const spb = 60 / s.bpm, c = chartSong(s, 0), p = { v: 1, id: newId(), title, base: s.id, bpm: s.bpm, phase: 0, dur: c.dur, charts: [], onsets: [], fx: [], scenes: [] };
-  auto(p); c.sections.forEach((x, i) => { if (!i || c.sections[i - 1].scene !== x.scene) p.scenes.push({ b: r3(x.t / spb), scene: x.scene }); for (const type of x.stunt || []) p.fx.push({ type, b: r3(x.t / spb) + 1, len: r3((x.end - x.t) / spb) - 2 }); });
+  auto(p); c.sections.forEach((x, i) => { if (!i || c.sections[i - 1].scene !== x.scene) p.scenes.push({ b: r3(x.t / spb), scene: x.scene }); for (const type of x.stunt || []) p.fx.push({ type, b: r3(x.t / spb) + 1, len: r3((x.end - x.t) / spb) - 2, ...(type === 'memo' && x.memo && { text: x.memo }) }); });
   for (const x of gimPlan(c, 'song')) p.fx.push({ type: x.type, b: r3(x.t / spb), len: r3((x.end - x.t) / spb), ...(x.type === 'cut' && { lane: x.lane }), ...(x.type === 'text' && textOf(x)) });
   return p;
 }

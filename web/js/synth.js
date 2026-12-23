@@ -85,6 +85,9 @@ export function render(song, sr = 44100, progress = () => {}) {
     ep: { w: 'fm', ratio: 1, idx: 1.5, dec: 2.2, g: .27, send: .3, rel: .25, att: .004 },
     bell: { w: 'fm', ratio: 3, idx: .9, dec: 1.9, g: .3, send: .45, rel: .4, att: .002 },
     square: { w: 'sq', det: .06, cut: 1500, env: 4200, fd: 8, dec: 1.8, g: .25, send: .28, rel: .1 },
+    organ: { w: 'sin', det: .05, dec: .5, g: .29, send: .28, rel: .08, att: .006 },
+    brass: { w: 'saw', det: .08, cut: 700, env: 3000, fd: 4, dec: 1.3, g: .32, send: .32, rel: .12, att: .018 },
+    chip: { w: 'sq', cut: 5200, dec: 2.2, g: .2, send: .22, rel: .05, att: .002 },
   }[song.lead];
   const BASS = {
     round: { w: 'sin', dec: 1.2, g: .4 },

@@ -13,7 +13,7 @@ export function plan(chart, mode, off = {}) {
   if (chart.fx?.length) return chart.fx.filter(f => KINDS[f.type]).map(f => ({ type: pick(f.type), sec: 0, t: f.t, t0: f.t, end: Math.min(f.end, chart.dur - 1), on: false, text: f.text })).filter(f => okay(f.type));
   const own = chart.sections.some(s => s.stunt); if (mode === 'song' && !own) return [];
   const out = [];
-  chart.sections.forEach((s, i) => { if (!own && (s.end - s.t < 6)) return; for (const type of (own ? s.stunt || [] : BY[s.scene]).map(pick)) if (okay(type)) out.push({ type, sec: i, t0: s.t, t: s.t + chart.spb, end: Math.min(s.end, chart.dur - 1) - chart.spb * (type === 'flip' ? 1 : .5), on: false }); });
+  chart.sections.forEach((s, i) => { if (!own && (s.end - s.t < 6)) return; for (const type of (own ? s.stunt || [] : BY[s.scene]).map(pick)) if (okay(type)) out.push({ type, sec: i, t0: s.t, t: s.t + chart.spb, end: Math.min(s.end, chart.dur - 1) - chart.spb * (type === 'flip' ? 1 : .5), on: false, text: s.memo }); });
   return out;
 }
 
