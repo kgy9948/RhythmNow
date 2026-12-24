@@ -12,7 +12,7 @@
 - 작품 이름은 알려진 특징을 바탕으로 적었고 하나씩 대조해 확인한 것은 아니다
 
 ## 판정 폭 참고
-팬이 모은 값이라 정확하지 않다: beatmania IIDX 최고 판정 약 16.7 ms, ITG 21.5 ms, Arcaea 25 ms, DJMAX RESPECT V 41.7 ms. RhythmNow 는 보통 범위의 P! 를 25 ms 로 잡았다.
+팬이 모은 값이라 정확하지 않다: beatmania IIDX 최고 판정 약 16.7 ms, ITG 21.5 ms, Arcaea 25 ms, DJMAX RESPECT V 41.7 ms. RhyMiX 는 보통 범위의 P! 를 25 ms 로 잡았다.
 출처: https://scrapbox.io/0b5vr/Timing_Window , https://en.wikipedia.org/wiki/Rhythm_game , https://splice.com/blog/history-rhythm-games
 
 ## 훑은 제목

@@ -30,12 +30,12 @@ export class Motion {
   /** 로고: 가로로 썬 조각들이 양쪽에서 날아와 맞물린다 */
   logo(cx, cy, U, a, b, pulse, bx) {
     const { g, th } = this, fs = U * .125, n = 14, top = cy - fs * 1.12, h = fs * 2.3; g.textBaseline = 'middle'; g.textAlign = 'center';
-    const word = (dx, dy, col) => { g.fillStyle = col; g.font = `900 italic ${fs}px ${FONT}`; g.fillText('RHYTHM', cx - fs * .28 + dx, cy - fs * .46 + dy); const w = g.measureText('NOW').width; g.fillText('NOW', cx + fs * 1.15 + dx, cy + fs * .5 + dy); return w; };
+    const word = (dx, dy, col) => { g.fillStyle = col; g.font = `900 italic ${fs}px ${FONT}`; g.fillText('RHY', cx - fs * .95 + dx, cy - fs * .46 + dy); const w = g.measureText('MiX').width; g.fillText('MiX', cx + fs * 1.15 + dx, cy + fs * .5 + dy); return w; };
     for (let i = 0; i < n; i++) {
       const k = E3((a - .25 - i * .035) * 1.7), off = (1 - k) * (i & 1 ? 1 : -1) * U * .9, jit = (1 - k) * 0 + (Math.sin(b * Math.PI / 8) > .985 ? Math.sin(i * 9 + b * 40) * fs * .06 : 0); if (k <= 0) continue;
       g.save(); g.beginPath(); g.rect(0, top + h * i / n, 1e5, h / n + .7); g.clip(); g.globalAlpha = .75 * k; word(off + jit + fs * .045 * (1 + pulse), fs * .035, th.lanes[0]); word(off + jit - fs * .045 * (1 + pulse), -fs * .02, th.lanes[3]); g.globalAlpha = k; word(off + jit, 0, th.fg); g.restore();
     }
-    // NOW 앞의 네 음표: 지금 박에 해당하는 것이 커진다
+    // MiX 앞의 네 음표: 지금 박에 해당하는 것이 커진다
     const q = E3((a - 1) * 2), now = ((Math.floor(b) % 4) + 4) % 4; for (let l = 0; l < 4; l++) { const on = l === now; g.globalAlpha = q; shape(g, l, cx - fs * 2.05 + l * fs * .52, cy + fs * .53, fs * (.15 + (on ? .06 * pulse : 0)) * q); g.fillStyle = on ? th.lanes[l] : th.bg; g.fill(); g.strokeStyle = th.lanes[l]; g.lineWidth = Math.max(2, fs * .025); g.stroke(); }
   }
 }

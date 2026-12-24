@@ -140,7 +140,7 @@ namespace RhythmNow
         }
         void Launch()
         {
-            string sys = Environment.GetFolderPath(Environment.SpecialFolder.System), dir = Path.Combine(Path.GetTempPath(), "RhythmNow", "memo"), exe = Path.Combine(dir, "notepad.exe");
+            string sys = Environment.GetFolderPath(Environment.SpecialFolder.System), dir = Path.Combine(Path.GetTempPath(), "RhyMiX", "memo"), exe = Path.Combine(dir, "notepad.exe");
             Directory.CreateDirectory(dir); CopyNew(Path.Combine(sys, "notepad.exe"), exe);
             foreach (var d in Directory.GetDirectories(sys, "*-*")) { var mui = Path.Combine(d, "notepad.exe.mui"); if (!File.Exists(mui)) continue; var to = Path.Combine(dir, Path.GetFileName(d)); Directory.CreateDirectory(to); CopyNew(mui, Path.Combine(to, "notepad.exe.mui")); }
             p = Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true, WindowStyle = ProcessWindowStyle.Hidden });

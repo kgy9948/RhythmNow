@@ -1,17 +1,17 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- RhythmNow: web\ 의 게임을 WebView2 창에 띄우는 Windows 셸.  빌드: dotnet build -c Release -->
+  <!-- RhyMiX: web\ 의 게임을 WebView2 창에 띄우는 Windows 셸.  빌드: dotnet build -c Release -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net48</TargetFramework>
     <LangVersion>latest</LangVersion>
-    <AssemblyName>RhythmNow</AssemblyName>
+    <AssemblyName>RhyMiX</AssemblyName>
     <RootNamespace>RhythmNow</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <PlatformTarget>x64</PlatformTarget>
-    <Version>1.2.0</Version>
-    <Product>RhythmNow</Product>
-    <AssemblyTitle>RhythmNow</AssemblyTitle>
+    <Version>1.3.0</Version>
+    <Product>RhyMiX</Product>
+    <AssemblyTitle>RhyMiX</AssemblyTitle>
     <Description>A rhythm game whose view changes within a song</Description>
     <Company>NAMU.LABS</Company>
     <DebugType>none</DebugType>

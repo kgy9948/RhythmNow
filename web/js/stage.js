@@ -1,7 +1,7 @@
 // 캔버스 그리기. 게임 화면과 첫 화면의 미리보기가 같은 코드를 쓴다.
 import { View, blendAt } from './scenes.js'; import { SKINS, packTheme } from './shop.js'; import { shown, power, warp, seat, textAt } from './gimmicks.js';
 export const THEMES = {
-  dark:  { bg: '#0f1013', fg: '#f2f3f5', dim: '#8b9099', rail: '#2a2d34', lanes: ['#ff6b81', '#ffb833', '#2fd0b0', '#6d9bff'], ink: '#0f1013', now: '#f2f3f5', near: '#8b9099' },
+  dark:  { bg: '#0f1013', fg: '#f2f3f5', dim: '#8b9099', rail: '#2a2d34', lanes: ['#ff6b81', '#ffb833', '#E5765E', '#6d9bff'], ink: '#0f1013', now: '#f2f3f5', near: '#8b9099' },
   light: { bg: '#f7f8fa', fg: '#17181b', dim: '#666b75', rail: '#d9dce2', lanes: ['#e0344f', '#c67a00', '#00907a', '#2f66e0'], ink: '#ffffff', now: '#17181b', near: '#666b75' },
 };
 const BASE = structuredClone(THEMES); let skin = null;

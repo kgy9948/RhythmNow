@@ -181,7 +181,7 @@ namespace RhythmNow
             foreach (var old in toasts.Where(t => !t.Leaving && t.Age > 3200)) old.Leave();
             toasts.Add(new Toast(lane, Keys[lane], main.DeviceDpi / 96f));
         }
-        NOTIFY Tray() => new NOTIFY { Size = System.Runtime.InteropServices.Marshal.SizeOf(typeof(NOTIFY)), Wnd = main.Handle, Id = 7, Icon = main.Icon.Handle, Tip = "RhythmNow" };
+        NOTIFY Tray() => new NOTIFY { Size = System.Runtime.InteropServices.Marshal.SizeOf(typeof(NOTIFY)), Wnd = main.Handle, Id = 7, Icon = main.Icon.Handle, Tip = "RhyMiX" };
         void Notify(string title, string text)
         {
             Untray(); var n = Tray(); n.Flags = 2 | 4; tray = Shell_NotifyIcon(0, ref n);
@@ -282,7 +282,7 @@ namespace RhythmNow
             var g = e.Graphics; g.SmoothingMode = SmoothingMode.AntiAlias; g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
             using (var b = new SolidBrush(Stunts.Lane[LaneNo])) Shapes.Fill(g, b, LaneNo, 38 * s, 37 * s, 17 * s);
             using (var f = new Font("Segoe UI", 15 * s, FontStyle.Bold, GraphicsUnit.Pixel)) using (var f2 = new Font("Malgun Gothic", 13 * s, GraphicsUnit.Pixel)) using (var dim = new SolidBrush(Color.FromArgb(170, 175, 185)))
-            { g.DrawString(ok ? key + "  답장함" : key, f, Brushes.White, 70 * s, 15 * s); g.DrawString("RhythmNow", f2, dim, 70 * s, 37 * s); }
+            { g.DrawString(ok ? key + "  답장함" : key, f, Brushes.White, 70 * s, 15 * s); g.DrawString("RhyMiX", f2, dim, 70 * s, 37 * s); }
         }
     }
 

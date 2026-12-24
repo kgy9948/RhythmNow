@@ -1,4 +1,12 @@
-# RhythmNow 변경 내역
+# RhyMiX 변경 내역
+
+## 1.3.0 (2026-12-25) — 새 이름 RhyMiX · New name: RhyMiX
+- **이름이 RhyMiX 로 바뀌었습니다** (옛 이름 RhythmNow). 설정과 기록은 그대로 이어집니다. 직접 만든 곡, 레벨과 상점에서 산 것도 그대로이고, `.rhythm` 파일도 계속 쓸 수 있습니다.
+- **새 아이콘 · 시작 화면 · 색**: 아이콘과 시작 애니메이션을 새로 그리고, 메뉴의 강조 색을 맞췄습니다.
+
+---
+- **RhythmNow is now called RhyMiX.** Settings and history carry over, with the songs you made, your level and everything you bought in the shop. `.rhythm` files still work.
+- **New icon, start animation and colour**: the menu highlights now match the new icon.
 
 ## 1.2.0 (2026-12-23) — 새 곡 10곡 · Ten new songs
 - **기본 곡이 20곡으로**: Tea at Four, Harbor Lights, Monsoon, Toy Box, Mirror Maze, Zero Gravity, Blackout City, Desktop Riot, Glitch Carnival, Everything at Once

@@ -1,9 +1,11 @@
-# RhythmNow
+# RhyMiX
+
+(옛 이름: RhythmNow · formerly RhythmNow)
 
 **한 곡 안에서 화면이 열두 가지로 바뀌는 4키 리듬게임.**
 A four-key rhythm game whose view changes through twelve forms within one song.
 
-리듬게임의 악보는 모두 "언제, 어느 자리" 입니다. 다른 것은 보여 주는 방법뿐이라서, RhythmNow 는 그 방법을 장면으로 만들고 곡의 흐름에 따라 서로 변형시킵니다. 누르는 법은 바뀌지 않습니다.
+리듬게임의 악보는 모두 "언제, 어느 자리" 입니다. 다른 것은 보여 주는 방법뿐이라서, RhyMiX 는 그 방법을 장면으로 만들고 곡의 흐름에 따라 서로 변형시킵니다. 누르는 법은 바뀌지 않습니다.
 
 | 장면 | 언제 누르나 | 이어받은 계보 |
 |---|---|---|

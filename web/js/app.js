@@ -51,7 +51,7 @@ function track(song) {
   }
   return tracks.get(song.id).then(r => r.b || (r.b = { back: player.buffer(r.back, r.sr), lead: player.buffer(r.lead, r.sr) }));
 }
-const all = () => [...SONGS, ...imports], byId = id => all().find(s => s.id === id), cur = () => byId(S.song) || SONGS[0], title = s => s.en || s.title, named = s => s.user ? s.title : `${title(s)} - RhythmNow`;
+const all = () => [...SONGS, ...imports], byId = id => all().find(s => s.id === id), cur = () => byId(S.song) || SONGS[0], title = s => s.en || s.title, named = s => s.user ? s.title : `${title(s)} - RhyMiX`;
 /** 곡 출처: 기본 곡 · Pixabay 에서 받은 곡 · 직접 만들거나 고친 악보 */
 const srcOf = s => !s.user ? ['Official'] : s.proj.src === 'pixabay' ? s.proj.edited ? ['Pixabay', 'UserEditChart'] : ['Pixabay'] : ['UserEditChart'], srcTag = s => srcOf(s).map(x => `<span class="src ${x}">(${x})</span>`).join(' ');
 let filt = 'all'; const bkey = (s, l = S.level) => `${s.id}/${l}${S.scene === 'mix' ? '' : '/' + S.scene}${S.win === 'normal' ? '' : '/' + S.win}`;
@@ -88,7 +88,7 @@ const TILES = () => [
 const SCREENS = {
   title() { motion.born = performance.now(); $('#home').innerHTML = `<button class="press" data-a="enter" data-first><span>${matchMedia('(pointer:coarse)').matches ? t('화면을 누르세요', 'Tap to start') : t('아무 키나 누르세요', 'Press any key')}</span></button>`; },
   menu() {
-    const x = S.stat.xp, l = levelOf(x), k = (x - levelAt(l)) / (levelAt(l + 1) - levelAt(l)); $('#home').innerHTML = `<header><img src="icon.svg" alt=""><h1>RhythmNow</h1><span class="lvb">${t('레벨', 'Level')} <b>${l}</b> ${t(...rankOf(l).slice(1))}<i><u style="width:${k * 100}%"></u></i></span><span class="lvb pts"><b>${pt(S.pts)}</b></span><button data-a="full">${t('전체 화면', 'Full screen')}</button>${host ? `<button data-a="quit">${t('끝내기', 'Quit')}</button>` : ''}</header>
+    const x = S.stat.xp, l = levelOf(x), k = (x - levelAt(l)) / (levelAt(l + 1) - levelAt(l)); $('#home').innerHTML = `<header><img src="icon.svg" alt=""><h1>RhyMiX</h1><span class="lvb">${t('레벨', 'Level')} <b>${l}</b> ${t(...rankOf(l).slice(1))}<i><u style="width:${k * 100}%"></u></i></span><span class="lvb pts"><b>${pt(S.pts)}</b></span><button data-a="full">${t('전체 화면', 'Full screen')}</button>${host ? `<button data-a="quit">${t('끝내기', 'Quit')}</button>` : ''}</header>
     <nav class="tiles">${TILES().map(([k, n, d, to], i) => `<button class="tile t-${k}" ${i ? '' : 'data-first'} style="--i:${i}" data-d="${esc(d)}" ${to ? `data-go="${to}"` : `data-a="${k}"`}>${ico(k)}<b>${n}</b>${k === 'daily' && S.daily[dayKey()] ? `<em>${t('완료', 'Done')}</em>` : ''}</button>`).join('')}</nav><p class="desc" aria-live="polite"></p>`; $('.desc').textContent = TILES()[0][2];
   },
   select() {
@@ -251,7 +251,7 @@ async function calibrate() {
 }
 
 function tree() {
-  modal(`<h2>${t('리듬게임의 계보', 'A lineage of rhythm games')}</h2><p>${t('리듬게임을 하나씩 놓고 보면 악보는 모두 같습니다. 언제, 어느 자리. 다른 것은 그것을 보여 주는 방법입니다. RhythmNow 의 장면은 그 방법들에서 왔습니다.', 'Line rhythm games up and the score is always the same: when, and which position. What differs is how it is shown. The scenes in RhythmNow come from those ways of showing.')}</p>
+  modal(`<h2>${t('리듬게임의 계보', 'A lineage of rhythm games')}</h2><p>${t('리듬게임을 하나씩 놓고 보면 악보는 모두 같습니다. 언제, 어느 자리. 다른 것은 그것을 보여 주는 방법입니다. RhyMiX 의 장면은 그 방법들에서 왔습니다.', 'Line rhythm games up and the score is always the same: when, and which position. What differs is how it is shown. The scenes in RhyMiX come from those ways of showing.')}</p>
   <div class="tree">${LINEAGE.map(l => `<article><div><h3>${t(l.ko, l.en)}</h3><small>${l.y}${l.scene ? ` · ${t('장면', 'scene')} ${sceneName(l.scene)}` : ''}</small></div><div><p>${t(l.dko, l.den)}</p><small>${esc(l.g)}</small></div></article>`).join('')}</div><button class="go">${t('닫기', 'Close')}</button>`, 1, close).onclick = e => e.target.closest('.go') && close();
   $('.box').scrollTop = 0;
 }
@@ -277,7 +277,7 @@ $('#file').onchange = async e => {
       await lib.add(p, audio); imports.push(wrap(p)); S.song = p.id; S.stat.adds++; save();
     } catch (err) { console.warn('import', f.name, err); bad.push([name, err.message, err.name]); }
   }
-  const why = ([, m, k]) => ({ dup: t('이미 넣은 곡입니다.', 'Already added.'), length: t('20초에서 15분 사이의 곡을 골라 주세요.', 'Pick a track between 20 seconds and 15 minutes.'), short: t('곡이 너무 짧습니다.', 'The track is too short.'), beat: t('박자를 찾지 못했습니다. 타악기가 또렷한 곡으로 해 보세요.', 'No clear beat found. Try a track with stronger percussion.'), format: t('RhythmNow 에서 내보낸 파일이 아니거나 손상됐습니다.', 'This is not a RhythmNow export, or it is damaged.') }[m] || (k === 'QuotaExceededError' ? t('저장 공간이 모자랍니다. 쓰지 않는 곡을 지워 주세요.', 'Not enough storage. Delete songs you no longer use.') : t('이 파일은 열 수 없습니다. MP3, FLAC, WAV, M4A 를 지원합니다.', 'This file could not be opened. MP3, FLAC, WAV and M4A are supported.')));
+  const why = ([, m, k]) => ({ dup: t('이미 넣은 곡입니다.', 'Already added.'), length: t('20초에서 15분 사이의 곡을 골라 주세요.', 'Pick a track between 20 seconds and 15 minutes.'), short: t('곡이 너무 짧습니다.', 'The track is too short.'), beat: t('박자를 찾지 못했습니다. 타악기가 또렷한 곡으로 해 보세요.', 'No clear beat found. Try a track with stronger percussion.'), format: t('RhyMiX 에서 내보낸 파일이 아니거나 손상됐습니다.', 'This is not a RhyMiX export, or it is damaged.') }[m] || (k === 'QuotaExceededError' ? t('저장 공간이 모자랍니다. 쓰지 않는 곡을 지워 주세요.', 'Not enough storage. Delete songs you no longer use.') : t('이 파일은 열 수 없습니다. MP3, FLAC, WAV, M4A 를 지원합니다.', 'This file could not be opened. MP3, FLAC, WAV and M4A are supported.')));
   close(); if (bad.length < F.length) { filt = 'all'; show('select'); recheck(); } if (bad.length) modal(`<h2>${t(`넣지 못한 파일 ${bad.length}개`, `${bad.length} not added`)}</h2>${bad.slice(0, 20).map(x => `<p><b style="color:var(--fg)">${esc(x[0])}</b><br>${why(x)}</p>`).join('')}<button class="go">${t('닫기', 'Close')}</button>`, 0, close).onclick = e => e.target.closest('.go') && close();
 };
 async function edit() {
